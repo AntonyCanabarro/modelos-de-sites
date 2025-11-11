@@ -1,0 +1,631 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Site Moderno</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&family=Montserrat:wght@400;700&family=Playfair+Display:wght@400;700&display=swap" rel="stylesheet">
+  <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Cormorant Garamond', 'Playfair Display', serif;
+            line-height: 1.7;
+            color: #4a4a4a;
+            overflow-x: hidden;
+            background: linear-gradient(135deg, #fdfcfb 0%, #f8f6f4 100%);
+        }
+        
+        .container {
+            width: 90%;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+        
+        /* Header Sofisticado */
+        header {
+            background: linear-gradient(135deg, #2c1810 0%, #5d4037 50%, #8d6e63 100%);
+            color: #f5f5f5;
+            padding: 1.2rem 0;
+            position: fixed;
+            width: 100%;
+            top: 0;
+            z-index: 1000;
+            box-shadow: 0 4px 20px rgba(44, 24, 16, 0.15);
+            transition: all 0.4s ease;
+            backdrop-filter: blur(10px);
+        }
+        
+        header.scrolled {
+            padding: 0.8rem 0;
+            background: linear-gradient(135deg, #2c1810 0%, #8d6e63 100%);
+            box-shadow: 0 6px 25px rgba(44, 24, 16, 0.25);
+        }
+        
+        .header-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .logo {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 2.4rem;
+            font-weight: 600;
+            animation: elegantPulse 4s infinite;
+            color: #f5f5f5;
+            letter-spacing: 2px;
+            font-style: italic;
+        }
+        
+        @keyframes elegantPulse {
+            0% { opacity: 0.9; transform: scale(1); }
+            50% { opacity: 1; transform: scale(1.02); }
+            100% { opacity: 0.9; transform: scale(1); }
+        }
+        
+        nav ul {
+            display: flex;
+            list-style: none;
+        }
+        
+        nav ul li {
+            margin-left: 2.5rem;
+        }
+        
+        nav ul li a {
+            color: #f5f5f5;
+            text-decoration: none;
+            font-weight: 400;
+            transition: all 0.4s ease;
+            position: relative;
+            font-size: 1.1rem;
+            letter-spacing: 1px;
+            font-family: 'Cormorant Garamond', serif;
+        }
+        
+        nav ul li a:hover {
+            color: #d7ccc8;
+        }
+        
+        nav ul li a::after {
+            content: '';
+            position: absolute;
+            width: 0;
+            height: 1px;
+            bottom: -6px;
+            left: 0;
+            background: linear-gradient(90deg, #d7ccc8, #bcaaa4);
+            transition: width 0.4s ease;
+        }
+        
+        nav ul li a:hover::after {
+            width: 100%;
+        }
+        
+        /* Hero Section Elegante */
+        .hero {
+            height: 100vh;
+            display: flex;
+            align-items: center;
+            background: linear-gradient(rgba(44, 24, 16, 0.7), rgba(93, 64, 55, 0.8)), url('https://source.unsplash.com/random/1920x1080?luxury,interior,elegant') no-repeat center center/cover;
+            color: #f5f5f5;
+            text-align: center;
+            margin-top: 80px;
+        }
+        
+        .hero-content {
+            max-width: 800px;
+            margin: 0 auto;
+            animation: elegantFadeIn 1.5s ease;
+        }
+        
+        @keyframes elegantFadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(50px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        
+        .hero h1 {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 4.5rem;
+            margin-bottom: 1.5rem;
+            line-height: 1.1;
+            color: #f5f5f5;
+            letter-spacing: 2px;
+            font-weight: 400;
+            font-style: italic;
+        }
+        
+        .hero p {
+            font-size: 1.4rem;
+            margin-bottom: 2.5rem;
+            color: #d7ccc8;
+            font-weight: 300;
+            letter-spacing: 1px;
+            line-height: 1.6;
+        }
+        
+        .btn {
+            display: inline-block;
+            background: transparent;
+            color: #f5f5f5;
+            padding: 1.2rem 3rem;
+            border-radius: 2px;
+            text-decoration: none;
+            font-weight: 400;
+            transition: all 0.4s ease;
+            border: 1px solid #d7ccc8;
+            letter-spacing: 2px;
+            font-size: 1.1rem;
+            font-family: 'Cormorant Garamond', serif;
+            text-transform: uppercase;
+        }
+        
+        .btnTiger {
+            display: inline-block;
+            background: linear-gradient(135deg, #3e2723 30%, #5d4037 70%);
+            color: #f5f5f5;
+            padding: 1.2rem 3rem;
+            border-radius: 2px;
+            text-decoration: none;
+            font-weight: 400;
+            transition: all 0.4s ease;
+            border: 1px solid #8d6e63;
+            letter-spacing: 2px;
+            font-size: 1.1rem;
+            font-family: 'Cormorant Garamond', serif;
+            text-transform: uppercase;
+        }
+
+        .btnTiger {
+            display: inline-block;
+            background: linear-gradient(135deg, #522700 30%, #000150 70%);
+            color: #ffffff;
+            padding: 1rem 2.5rem;
+            border-radius: 50px;
+            text-decoration: none;
+            font-weight: 600;
+            transition: all 0.4s ease;
+            box-shadow: 0 8px 25px rgba(82, 39, 0, 0.4);
+            margin-top: 30px;
+            border: 2px solid white;
+            letter-spacing: 1px;
+            font-size: 1.1rem;
+        }
+        
+        .btnTiger:hover {
+            background: linear-gradient(135deg, #5d4037 30%, #8d6e63 70%);
+            transform: translateY(-2px);
+            border-color: #d7ccc8;
+            letter-spacing: 3px;
+        }
+        
+        /* Features Section Elegante */
+        .features {
+            padding: 8rem 0;
+            background: #fafafa;
+        }
+        
+        .section-title {
+            text-align: center;
+            margin-bottom: 5rem;
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 3.5rem;
+            color: #ffffff;
+            letter-spacing: 2px;
+            font-weight: 400;
+            font-style: italic;
+        }
+        .section-titlee {
+            text-align: center;
+            margin-bottom: 5rem;
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 3.5rem;
+            color: #3e2723;
+            letter-spacing: 2px;
+            font-weight: 400;
+            font-style: italic;
+        }
+        
+        .tiger-section {
+            padding: 8rem 0;
+            background: linear-gradient(135deg, #3e2723 0%, #5d4037 100%);
+        }
+        
+        .tiger-section .section-titlee {
+            text-align: center;
+            margin-bottom: 5rem;
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 3.5rem;
+            color: #f5f5f5;
+            letter-spacing: 2px;
+            font-weight: 400;
+            font-style: italic;
+        }
+        
+        .features-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 3rem;
+        }
+        
+        .feature-card {
+            background: #ffffff;
+            border-radius: 2px;
+            padding: 3rem 2.5rem;
+            box-shadow: 0 5px 25px rgba(62, 39, 35, 0.08);
+            transition: all 0.4s ease;
+            text-align: center;
+            opacity: 0;
+            transform: translateY(30px);
+            border: 1px solid #f0f0f0;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .feature-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 2px;
+            background: linear-gradient(90deg, #8d6e63, #bcaaa4, #8d6e63);
+        }
+        
+        .feature-card.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+        
+        .feature-card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 15px 40px rgba(62, 39, 35, 0.12);
+        }
+        
+        .feature-icon {
+            font-size: 3rem;
+            margin-bottom: 2rem;
+            color: #8d6e63;
+        }
+        
+        .feature-card h3 {
+            font-family: 'Cormorant Garamond', serif;
+            margin-bottom: 1.5rem;
+            color: #3e2723;
+            font-size: 1.6rem;
+            font-weight: 500;
+            font-style: italic;
+        }
+        
+        .feature-card p {
+            color: #6d4c41;
+            line-height: 1.8;
+            font-weight: 300;
+            font-size: 1.1rem;
+        }
+        
+        /* About Section Elegante */
+        .about {
+            padding: 8rem 0;
+            background: linear-gradient(135deg, #5d4037 0%, #8d6e63 100%);
+        }
+        
+        .about-content {
+            display: flex;
+            align-items: center;
+            gap: 4rem;
+        }
+        
+        .about-text {
+            flex: 1;
+        }
+        
+        .about-text h2 {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 3.5rem;
+            margin-bottom: 2rem;
+            color: #f5f5f5;
+            font-weight: 400;
+            font-style: italic;
+            letter-spacing: 2px;
+        }
+        
+        .about-text p {
+            color: #d7ccc8;
+            font-size: 1.2rem;
+            line-height: 1.8;
+            margin-bottom: 2.5rem;
+            font-weight: 300;
+        }
+        
+        .about-image {
+            flex: 1;
+            border-radius: 2px;
+            overflow: hidden;
+            transition: all 0.5s ease;
+            box-shadow: 0 20px 50px rgba(0, 0, 0, 0.3);
+            border: 1px solid #bcaaa4;
+        }
+        
+        .about-image:hover {
+            transform: scale(1.02);
+        }
+        
+        .about-image img {
+            width: 100%;
+            height: auto;
+            display: block;
+            transition: transform 0.6s ease;
+        }
+        
+        .about-image:hover img {
+            transform: scale(1.05);
+        }
+        
+        /* Contact Section Elegante */
+        .contact {
+            padding: 8rem 0;
+            background: #fafafa;
+        }
+        
+        .contact-form {
+            max-width: 600px;
+            margin: 0 auto;
+            background: #ffffff;
+            padding: 4rem 3rem;
+            border-radius: 2px;
+            box-shadow: 0 15px 35px rgba(62, 39, 35, 0.08);
+            border: 1px solid #f0f0f0;
+        }
+        
+        .form-group {
+            margin-bottom: 2.5rem;
+        }
+        
+        .form-group label {
+            display: block;
+            margin-bottom: 1rem;
+            font-weight: 400;
+            color: #3e2723;
+            font-size: 1.1rem;
+            letter-spacing: 1px;
+            font-family: 'Cormorant Garamond', serif;
+        }
+        
+        .form-group input,
+        .form-group textarea {
+            width: 100%;
+            padding: 1.2rem;
+            border: 1px solid #e0e0e0;
+            border-radius: 2px;
+            font-family: 'Cormorant Garamond', serif;
+            transition: all 0.3s ease;
+            background: #fafafa;
+            font-size: 1.1rem;
+            color: #3e2723;
+            letter-spacing: 1px;
+        }
+        
+        .form-group input:focus,
+        .form-group textarea:focus {
+            border-color: #8d6e63;
+            box-shadow: 0 0 0 1px rgba(141, 110, 99, 0.2);
+            outline: none;
+            background: #ffffff;
+        }
+        
+        .submit-btn {
+            background: transparent;
+            color: #3e2723;
+            border: 1px solid #8d6e63;
+            padding: 1.2rem 3rem;
+            border-radius: 2px;
+            font-weight: 400;
+            cursor: pointer;
+            transition: all 0.4s ease;
+            width: 100%;
+            font-size: 1.1rem;
+            letter-spacing: 2px;
+            font-family: 'Cormorant Garamond', serif;
+            text-transform: uppercase;
+        }
+        
+        .submit-btn:hover {
+            background: #8d6e63;
+            color: #f5f5f5;
+            transform: translateY(-2px);
+            letter-spacing: 3px;
+        }
+        
+        /* Responsive */
+        @media (max-width: 768px) {
+            .header-content {
+                flex-direction: column;
+                text-align: center;
+            }
+            
+            nav ul {
+                margin-top: 1.5rem;
+            }
+            
+            nav ul li {
+                margin: 0 1.2rem;
+            }
+            
+            .hero h1 {
+                font-size: 3rem;
+            }
+            
+            .about-content {
+                flex-direction: column;
+            }
+            
+            .section-title {
+                font-size: 2.8rem;
+            }
+            
+            .features-grid {
+                grid-template-columns: 1fr;
+                gap: 2rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header id="header">
+        <div class="container">
+            <div class="header-content">
+                <div class="logo">SiteModerno</div>
+                <nav>
+                    <ul>
+                        <li><a href="#home">Início</a></li>
+                        <li><a href="#features">Recursos</a></li>
+                        <li><a href="#about">Sobre</a></li>
+                        <li><a href="#contact">Contato</a></li>
+                    </ul>
+                </nav>
+            </div>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero" id="home">
+        <div class="container">
+            <div class="hero-content">
+                <h1>Transforme suas ideias em realidade</h1>
+                <p>Criamos soluções inovadoras que impulsionam seu negócio para o próximo nível com design moderno e tecnologia de ponta.</p>
+                <a href="#contact" class="btn">Comece Agora</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Features Section -->
+    <section class="features" id="features">
+        <div class="container">
+            <h2 class="section-titlee">Nossos Recursos</h2>
+            <div class="features-grid">
+                <div class="feature-card">
+                    <div class="feature-icon">🚀</div>
+                    <h3>Design Inovador</h3>
+                    <p>Criamos interfaces modernas e intuitivas que cativam seus usuários e melhoram a experiência.</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">💡</div>
+                    <h3>Soluções Criativas</h3>
+                    <p>Desenvolvemos abordagens únicas para resolver problemas complexos de forma eficiente.</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">📱</div>
+                    <h3>Responsividade Total</h3>
+                    <p>Nossas soluções funcionam perfeitamente em todos os dispositivos e tamanhos de tela.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section class="about" id="about">
+        <div class="container">
+            <h2 class="section-title">Sobre Nós da TigerTechCode</h2>
+            <div class="about-content">
+                <div class="about-text">
+                    
+                    <p>
+  A <strong>TigerTechCode</strong> é uma empresa fictícia criada por 
+  <strong>Antony, Vitor e Christian</strong>, estudantes de programação, como parte de um projeto escolar. 
+  O grupo desenvolve sites modernos e funcionais, aplicando conhecimentos em 
+  <strong>HTML, CSS</strong> e <strong>JavaScript</strong>. 
+  O objetivo é unir aprendizado e prática, simulando o trabalho de uma empresa real de tecnologia. 
+  A TigerTechCode representa inovação, trabalho em equipe e o desejo de transformar ideias em soluções digitais criativas.
+</p>
+                    <a href="https://tigertechcode.netlify.app/" class="btnTiger">Visitar site</a>
+                </div>
+                <div class="about-image">
+                    <img src="https://tigertechproject-production.up.railway.app/img/logoTigre.png" alt="Sobre nós">
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section class="contact" id="contact">
+        <div class="container">
+            <h2 class="section-titlee">Entre em Contato</h2>
+            <div class="contact-form">
+                <form>
+                    <div class="form-group">
+                        <label for="name">Nome</label>
+                        <input type="text" id="name" placeholder="Seu nome completo">
+                    </div>
+                    <div class="form-group">
+                        <label for="email">E-mail</label>
+                        <input type="email" id="email" placeholder="seu@email.com">
+                    </div>
+                    <div class="form-group">
+                        <label for="message">Mensagem</label>
+                        <textarea id="message" rows="5" placeholder="Sua mensagem..."></textarea>
+                    </div>
+                    <button type="submit" class="submit-btn">Enviar Mensagem</button>
+                </form>
+            </div>
+        </div>
+    </section>
+
+    <script>
+        // Header scroll effect
+        window.addEventListener('scroll', function() {
+            const header = document.getElementById('header');
+            if (window.scrollY > 50) {
+                header.classList.add('scrolled');
+            } else {
+                header.classList.remove('scrolled');
+            }
+        });
+
+        // Smooth scrolling for anchor links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                
+                const targetId = this.getAttribute('href');
+                if (targetId === '#') return;
+                
+                const targetElement = document.querySelector(targetId);
+                if (targetElement) {
+                    window.scrollTo({
+                        top: targetElement.offsetTop - 70,
+                        behavior: 'smooth'
+                    });
+                }
+            });
+        });
+
+        // Feature cards animation on scroll
+        const featureCards = document.querySelectorAll('.feature-card');
+        
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('visible');
+                }
+            });
+        }, { threshold: 0.1 });
+        
+        featureCards.forEach(card => {
+            observer.observe(card);
+        });
+    </script>
+</body>
+</html>
